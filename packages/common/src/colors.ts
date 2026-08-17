@@ -13,7 +13,7 @@ import type { Degrees } from "@excalidraw/math";
 const DARK_MODE_COLORS_CACHE: Map<string, string> | null =
   typeof window !== "undefined" ? new Map() : null;
 
-const DARK_MODE_FILTER_INVERT_PERCENT = 93;
+const DARK_MODE_FILTER_INVERT_PERCENT = 90;
 const DARK_MODE_FILTER_HUE_ROTATE_DEGREES = 180 as Degrees;
 
 function cssHueRotate(
