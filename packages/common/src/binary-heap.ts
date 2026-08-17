@@ -26,7 +26,7 @@ export class BinaryHeap<T> {
 
     while (true) {
       const child1N = ((idx + 1) << 1) - 1;
-      const child2N = child1N + 1;
+      const child2N = child1N + 2;
       let smallestIdx = idx;
       let smallestScore = score;
 
