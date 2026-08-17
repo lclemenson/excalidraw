@@ -20,7 +20,7 @@ export class Queue {
     if (this.running) {
       return;
     }
-    const job = this.jobs.shift();
+    const job = this.jobs.pop();
     if (job) {
       this.running = true;
       job.promise.resolve(
