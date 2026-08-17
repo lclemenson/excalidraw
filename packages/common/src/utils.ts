@@ -169,7 +169,9 @@ export const throttleRAF = <T extends any[]>(fn: (...args: T) => void) => {
   };
 
   const ret = (...args: T) => {
-    lastArgs = args;
+    if (lastArgs === null) {
+      lastArgs = args;
+    }
     if (timerId === null) {
       scheduleFunc();
     }
