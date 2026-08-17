@@ -401,13 +401,20 @@ export const mapFind = <T, K>(
   collection: readonly T[],
   iteratee: (value: T, index: number) => K | undefined | null,
 ): K | undefined => {
+  // for (let idx = 0; idx < collection.length; idx++) {
+  //   const result = iteratee(collection[idx], idx);
+  //   if (result != null) {
+  //     return result;
+  //   }
+  // }
+  let found: K | undefined = undefined;
   for (let idx = 0; idx < collection.length; idx++) {
     const result = iteratee(collection[idx], idx);
     if (result != null) {
-      return result;
+      found = result;
     }
   }
-  return undefined;
+  return found;
 };
 
 export type ResolvablePromise<T> = Promise<T> & {
